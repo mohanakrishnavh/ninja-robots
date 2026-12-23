@@ -1,0 +1,12 @@
+{
+  "env_override": "PASSWORD_BROWSER",
+  "fallback_bundle_id": "com.apple.Safari",
+  "supported": {
+    "chrome": {"bundle_id": "com.google.Chrome", "engine": "chromium"},
+    "chrome-beta": {"bundle_id": "com.google.Chrome.beta", "engine": "chromium"},
+    "brave": {"bundle_id": "com.brave.Browser", "engine": "chromium"},
+    "edge": {"bundle_id": "com.microsoft.edgemac", "engine": "chromium"},
+    "safari": {"bundle_id": "com.apple.Safari", "engine": "safari"},
+    "arc": {"bundle_id": "company.thebrowser.Browser", "engine": "arc"}
+  }
+}

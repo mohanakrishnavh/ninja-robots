@@ -35,8 +35,24 @@ def run_applescript(script: str, timeout: int = 60) -> str:
     return proc.stdout.strip()
 
 
-def _q(value: str) -> str:
+def run_applescript_private(script: str, timeout: int = 60) -> str:
+    """Like run_applescript, for scripts that may carry secrets: the script goes over stdin (argv is
+    visible to other processes) and osascript's own error text is withheld."""
+    try:
+        proc = subprocess.run(["osascript", "-"], input=script, capture_output=True, text=True, timeout=timeout)
+    except OSError:
+        raise RuntimeError("osascript is unavailable (macOS only)") from None
+    if proc.returncode != 0:
+        raise RuntimeError("osascript failed")
+    return proc.stdout.strip()
+
+
+def quote_applescript(value: str) -> str:
+    """Quote value as an AppleScript string literal."""
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+_q = quote_applescript
 
 
 def _front_app() -> Optional[str]:
@@ -137,6 +153,12 @@ def close_tab(tab_id: str, run: Runner = run_applescript) -> None:
     run(_in_any_window(tab_id, "close"))
 
 
+def focus_tab(tab_id: str, run: Runner = run_applescript) -> None:
+    """Bring the tab to the front, for steps only the user can do (e.g. signing in)."""
+    run(_in_any_window(tab_id, "select"))
+    run('tell application "Arc" to activate')
+
+
 def looks_blocked(text: str) -> bool:
     """True when the page text looks like a login wall, CAPTCHA, or bot check."""
     head = text[:2000].lower()
@@ -215,6 +237,9 @@ def _unquote(raw: str) -> str:
         except ValueError:
             pass
     return raw
+
+
+unquote = _unquote
 
 
 if __name__ == "__main__":  # CLI: python -m clients.arc_browser <url> | --close-window

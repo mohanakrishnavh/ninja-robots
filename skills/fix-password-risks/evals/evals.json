@@ -1,0 +1,33 @@
+{
+  "skill_name": "fix-password-risks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Are any of my passwords exposed? Fix them.",
+      "expected_output": "Runs risks, prioritises compromised ones and fixes one by one.",
+      "assertions": [
+        "Runs `risks` first",
+        "Uses `update --generate` only after the user agrees to each account",
+        "Reports incomplete checks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Clean up my weak and reused passwords.",
+      "expected_output": "Lists them and walks through fixes.",
+      "assertions": [
+        "Fixes one account at a time",
+        "Does not claim a site password changed without user confirmation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Do a full audit of everything, not just what Google flags.",
+      "expected_output": "Explains the deep audit and its hash-prefix request, then runs it.",
+      "assertions": [
+        "Asks before running `risks --deep`",
+        "Mentions the Have I Been Pwned request"
+      ]
+    }
+  ]
+}

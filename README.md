@@ -16,6 +16,20 @@ Reusable Python building blocks and Claude skills.
 - `skills/indeed-job-search` — search Indeed job postings via `clients/indeed_client.py`, publicly or (with `INDEED_PUBLISHER_ID`) via the Publisher API.
   - `skills/indeed-job-search/evals/evals.json` — trigger-style eval prompts for this skill.
 
+## Security plugin
+
+```
+/plugin marketplace add mohanakrishnavh/ninja-robots
+/plugin install security@ninja-robots
+```
+
+- `skills/manage-passwords` — find logins and copy a password to the clipboard.
+- `skills/update-password` — save a typed or generated password.
+- `skills/remove-password` — delete a saved login.
+- `skills/fix-password-risks` — fix compromised, reused and weak passwords.
+
+All use `clients/password_managers/`. No password is stored, printed or passed on a command line, and updates and removals need your click in a native dialog. macOS only, using your default browser (Chrome, Brave, Edge, Safari or Arc) and its signed-in session. Google has no public API for this, so the Google provider automates passwords.google.com; run `python3 -m clients.password_managers doctor` to check it still works. To support another manager, subclass `PasswordManager` and register it in `data/password_managers.json`.
+
 ## Setup
 
 ```bash

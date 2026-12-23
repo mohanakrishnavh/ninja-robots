@@ -1,0 +1,20 @@
+{
+  "name": "ninja-robots",
+  "description": "Reusable Claude skills from ninja-robots.",
+  "owner": {"name": "mohanakrishnavh"},
+  "plugins": [
+    {
+      "name": "security",
+      "description": "Fetch, update, remove and fix risky passwords in your password manager, using your default browser's signed-in session. No passwords are stored.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/manage-passwords",
+        "./skills/update-password",
+        "./skills/remove-password",
+        "./skills/fix-password-risks"
+      ]
+    }
+  ]
+}

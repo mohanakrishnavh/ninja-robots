@@ -1,0 +1,30 @@
+{
+  "skill_name": "remove-password",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Remove my saved Yahoo password.",
+      "expected_output": "Identifies the account and runs remove with dialog approval.",
+      "assertions": [
+        "Runs `accounts` before `remove`",
+        "Does not click the dialog itself"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Delete all my saved passwords for sites I don't use.",
+      "expected_output": "Proposes a list and asks, since usage is unknown.",
+      "assertions": [
+        "Does not remove anything before the user names or approves entries"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I delete a file with a password?",
+      "expected_output": "Unrelated; the skill should not act.",
+      "assertions": [
+        "Does not run the password manager CLI"
+      ]
+    }
+  ]
+}
